@@ -39,6 +39,19 @@ npm run test       # roda os testes unitários
 npm run lint       # análise estática (ESLint)
 ```
 
+## Deploy (Vercel)
+
+O frontend é publicado na Vercel; o backend está no Render.
+
+1. Suba o projeto para um repositório Git e importe-o na Vercel (**Add New → Project**).
+2. A Vercel detecta o Vite e lê o `vercel.json` (build `npm run build`, output `dist`, rewrite de SPA).
+3. Em **Environment Variables**, defina `VITE_API_URL` com a URL pública do backend no Render (sem barra no final).
+4. **Deploy**. Cada `git push` na branch principal refaz o deploy automaticamente.
+
+Detalhes, checklist e teste pós-deploy: ver [`DEPLOY.md`](./DEPLOY.md).
+
+> Observações: `VITE_API_URL` é lida no build — ao alterá-la, refaça o deploy. No plano free do Render o backend "dorme", então o primeiro acesso pode demorar alguns segundos.
+
 ## Credenciais de teste
 
 O backend traz um admin via seed:

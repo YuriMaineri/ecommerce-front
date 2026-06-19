@@ -49,7 +49,7 @@ export function OrdersPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold text-slate-900">Meus pedidos</h1>
+      <h1 className="mb-6 text-2xl font-bold text-slate-900 dark:text-slate-100">Meus pedidos</h1>
       {error && (
         <div className="mb-4">
           <Alert variant="error">{error}</Alert>
@@ -57,7 +57,7 @@ export function OrdersPage() {
       )}
 
       {orders.length === 0 ? (
-        <div className="py-12 text-center text-slate-500">
+        <div className="py-12 text-center text-slate-500 dark:text-slate-400">
           <p>Voce ainda nao tem pedidos.</p>
           <Link to="/" className="btn-primary mt-4">
             Ver catalogo
@@ -69,27 +69,27 @@ export function OrdersPage() {
             <div key={order.id} className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs text-slate-400">#{order.id.slice(-8)}</p>
-                  <p className="text-sm text-slate-500">{formatDate(order.createdAt)}</p>
+                  <p className="font-mono text-xs text-slate-400 dark:text-slate-500">#{order.id.slice(-8)}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{formatDate(order.createdAt)}</p>
                 </div>
                 <span className={`badge ${ORDER_STATUS_STYLE[order.status]}`}>
                   {ORDER_STATUS_LABEL[order.status]}
                 </span>
               </div>
 
-              <ul className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+              <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-700 border-t border-slate-100 dark:border-slate-700">
                 {order.items.map((item) => (
                   <li key={item.id} className="flex justify-between py-2 text-sm">
-                    <span className="text-slate-600">
+                    <span className="text-slate-600 dark:text-slate-300">
                       {item.quantity}x &middot; {formatCurrency(item.unitPrice)}
                     </span>
-                    <span className="font-medium text-slate-800">{formatCurrency(item.subtotal)}</span>
+                    <span className="font-medium text-slate-800 dark:text-slate-100">{formatCurrency(item.subtotal)}</span>
                   </li>
                 ))}
               </ul>
 
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-lg font-bold text-slate-900">{formatCurrency(order.totalAmount)}</span>
+                <span className="text-lg font-bold text-slate-900 dark:text-slate-100">{formatCurrency(order.totalAmount)}</span>
                 {order.status === 'CREATED' && (
                   <button
                     className="btn-danger py-1.5"

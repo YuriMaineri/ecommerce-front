@@ -97,7 +97,7 @@ export function AdminCategoriesPage() {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">Categorias</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Categorias</h1>
         <button onClick={openCreate} className="btn-primary">
           + Nova categoria
         </button>
@@ -112,14 +112,14 @@ export function AdminCategoriesPage() {
       {loading ? (
         <Spinner />
       ) : categories.length === 0 ? (
-        <p className="py-12 text-center text-slate-500">Nenhuma categoria cadastrada.</p>
+        <p className="py-12 text-center text-slate-500 dark:text-slate-400">Nenhuma categoria cadastrada.</p>
       ) : (
-        <div className="card divide-y divide-slate-100">
+        <div className="card divide-y divide-slate-100 dark:divide-slate-700">
           {categories.map((c) => (
             <div key={c.id} className="flex items-center justify-between p-4">
               <div>
-                <p className="font-medium text-slate-800">{c.name}</p>
-                <p className="text-sm text-slate-500">{c.description}</p>
+                <p className="font-medium text-slate-800 dark:text-slate-100">{c.name}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{c.description}</p>
               </div>
               <div className="flex gap-3 text-sm">
                 <button onClick={() => openEdit(c)} className="text-brand-600 hover:underline">
@@ -163,7 +163,7 @@ export function AdminCategoriesPage() {
       </Modal>
 
       <Modal open={Boolean(toDelete)} title="Excluir categoria" onClose={() => setToDelete(null)}>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-600 dark:text-slate-300">
           Excluir <strong>{toDelete?.name}</strong>?
         </p>
         <div className="mt-6 flex justify-end gap-2">

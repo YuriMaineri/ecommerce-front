@@ -75,8 +75,8 @@ export function CartPage() {
   if (!cart || cart.items.length === 0) {
     return (
       <div className="mx-auto max-w-md py-12 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Seu carrinho esta vazio</h1>
-        <p className="mt-2 text-slate-500">Adicione produtos do catalogo para comecar.</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Seu carrinho esta vazio</h1>
+        <p className="mt-2 text-slate-500 dark:text-slate-400">Adicione produtos do catalogo para comecar.</p>
         <Link to="/" className="btn-primary mt-6">
           Ver catalogo
         </Link>
@@ -86,7 +86,7 @@ export function CartPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold text-slate-900">Carrinho</h1>
+      <h1 className="mb-6 text-2xl font-bold text-slate-900 dark:text-slate-100">Carrinho</h1>
       {error && (
         <div className="mb-4">
           <Alert variant="error">{error}</Alert>
@@ -98,8 +98,8 @@ export function CartPage() {
           {cart.items.map((item) => (
             <div key={item.id} className="card flex items-center gap-4 p-4">
               <div className="flex-1">
-                <p className="font-medium text-slate-900">{names[item.productId] ?? 'Produto'}</p>
-                <p className="text-sm text-slate-500">{formatCurrency(item.unitPrice)} cada</p>
+                <p className="font-medium text-slate-900 dark:text-slate-100">{names[item.productId] ?? 'Produto'}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{formatCurrency(item.unitPrice)} cada</p>
               </div>
 
               <div className="flex items-center gap-1">
@@ -122,7 +122,7 @@ export function CartPage() {
                 </button>
               </div>
 
-              <div className="w-24 text-right font-semibold text-slate-900">{formatCurrency(item.subtotal)}</div>
+              <div className="w-24 text-right font-semibold text-slate-900 dark:text-slate-100">{formatCurrency(item.subtotal)}</div>
 
               <button
                 className="text-sm text-red-600 hover:underline disabled:opacity-50"
@@ -136,12 +136,12 @@ export function CartPage() {
         </div>
 
         <div className="card h-fit p-6">
-          <h2 className="mb-4 text-lg font-semibold text-slate-900">Resumo</h2>
-          <div className="flex items-center justify-between text-slate-600">
+          <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-slate-100">Resumo</h2>
+          <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
             <span>Itens</span>
             <span>{cart.items.reduce((s, i) => s + i.quantity, 0)}</span>
           </div>
-          <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-4 text-lg font-bold text-slate-900">
+          <div className="mt-2 flex items-center justify-between border-t border-slate-200 dark:border-slate-700 pt-4 text-lg font-bold text-slate-900 dark:text-slate-100">
             <span>Total</span>
             <span>{formatCurrency(cart.totalAmount)}</span>
           </div>

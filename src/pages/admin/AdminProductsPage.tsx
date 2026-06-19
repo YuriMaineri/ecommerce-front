@@ -73,7 +73,7 @@ export function AdminProductsPage() {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">Produtos</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Produtos</h1>
         <Link to="/admin/products/new" className="btn-primary">
           + Novo produto
         </Link>
@@ -96,11 +96,11 @@ export function AdminProductsPage() {
       {loading ? (
         <Spinner />
       ) : products.length === 0 ? (
-        <p className="py-12 text-center text-slate-500">Nenhum produto encontrado.</p>
+        <p className="py-12 text-center text-slate-500 dark:text-slate-400">Nenhum produto encontrado.</p>
       ) : (
         <div className="card overflow-hidden">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3">Produto</th>
                 <th className="px-4 py-3">Categoria</th>
@@ -110,18 +110,18 @@ export function AdminProductsPage() {
                 <th className="px-4 py-3 text-right">Acoes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
               {products.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-medium text-slate-800">{p.name}</td>
-                  <td className="px-4 py-3 text-slate-500">{p.category?.name ?? '-'}</td>
+                <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/60">
+                  <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-100">{p.name}</td>
+                  <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{p.category?.name ?? '-'}</td>
                   <td className="px-4 py-3 text-right">{formatCurrency(p.price)}</td>
                   <td className="px-4 py-3 text-right">{p.stock}</td>
                   <td className="px-4 py-3 text-center">
                     {p.active ? (
                       <span className="badge bg-green-100 text-green-700">Sim</span>
                     ) : (
-                      <span className="badge bg-slate-100 text-slate-500">Nao</span>
+                      <span className="badge bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">Nao</span>
                     )}
                   </td>
                   <td className="px-4 py-3 text-right">
@@ -146,7 +146,7 @@ export function AdminProductsPage() {
       )}
 
       <Modal open={Boolean(toDelete)} title="Excluir produto" onClose={() => setToDelete(null)}>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-600 dark:text-slate-300">
           Tem certeza que deseja excluir <strong>{toDelete?.name}</strong>? Esta acao nao pode ser desfeita.
         </p>
         <div className="mt-6 flex justify-end gap-2">

@@ -21,7 +21,7 @@ export function ProductCard({ product, onAddToCart, canBuy = false, adding = fal
 
   return (
     <div className="card flex flex-col overflow-hidden transition-shadow hover:shadow-md">
-      <Link to={`/products/${product.id}`} className="block aspect-[4/3] overflow-hidden bg-slate-100">
+      <Link to={`/products/${product.id}`} className="block aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-700">
         <img
           src={image}
           alt={product.name}
@@ -36,17 +36,17 @@ export function ProductCard({ product, onAddToCart, canBuy = false, adding = fal
         {product.category && (
           <span className="badge mb-2 w-fit bg-brand-50 text-brand-700">{product.category.name}</span>
         )}
-        <Link to={`/products/${product.id}`} className="font-semibold text-slate-900 hover:text-brand-600">
+        <Link to={`/products/${product.id}`} className="font-semibold text-slate-900 dark:text-slate-100 hover:text-brand-600">
           {product.name}
         </Link>
-        <p className="mt-1 line-clamp-2 flex-1 text-sm text-slate-500">{product.description}</p>
+        <p className="mt-1 line-clamp-2 flex-1 text-sm text-slate-500 dark:text-slate-400">{product.description}</p>
 
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-lg font-bold text-slate-900">{formatCurrency(product.price)}</span>
+          <span className="text-lg font-bold text-slate-900 dark:text-slate-100">{formatCurrency(product.price)}</span>
           {outOfStock ? (
             <span className="badge bg-red-100 text-red-700">Esgotado</span>
           ) : (
-            <span className="text-xs text-slate-400">{product.stock} em estoque</span>
+            <span className="text-xs text-slate-400 dark:text-slate-500">{product.stock} em estoque</span>
           )}
         </div>
 

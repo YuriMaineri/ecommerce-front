@@ -43,8 +43,8 @@ export function PaymentPage() {
   if (!reference || !orderId) {
     return (
       <div className="mx-auto max-w-md py-12 text-center">
-        <h1 className="text-xl font-bold text-slate-900">Sessao de pagamento expirada</h1>
-        <p className="mt-2 text-slate-500">Volte ao carrinho e inicie o pagamento novamente.</p>
+        <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">Sessao de pagamento expirada</h1>
+        <p className="mt-2 text-slate-500 dark:text-slate-400">Volte ao carrinho e inicie o pagamento novamente.</p>
         <Link to="/cart" className="btn-primary mt-6">
           Voltar ao carrinho
         </Link>
@@ -107,10 +107,10 @@ export function PaymentPage() {
   return (
     <div className="mx-auto max-w-md">
       <div className="card p-8">
-        <h1 className="text-2xl font-bold text-slate-900">Pagamento</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Pagamento</h1>
         {typeof amount === 'number' && (
-          <p className="mt-1 text-slate-500">
-            Total a pagar: <span className="font-semibold text-slate-800">{formatCurrency(amount)}</span>
+          <p className="mt-1 text-slate-500 dark:text-slate-400">
+            Total a pagar: <span className="font-semibold text-slate-800 dark:text-slate-100">{formatCurrency(amount)}</span>
           </p>
         )}
 
@@ -119,8 +119,8 @@ export function PaymentPage() {
             <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-green-100 text-2xl text-green-600">
               ✓
             </div>
-            <h2 className="mt-4 text-lg font-semibold text-slate-900">Pagamento aprovado!</h2>
-            <p className="mt-1 text-sm text-slate-500">Seu pedido foi confirmado.</p>
+            <h2 className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">Pagamento aprovado!</h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Seu pedido foi confirmado.</p>
             <button className="btn-primary mt-6 w-full" onClick={() => navigate('/orders')}>
               Ver meus pedidos
             </button>
@@ -132,8 +132,8 @@ export function PaymentPage() {
             <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-red-100 text-2xl text-red-600">
               ✕
             </div>
-            <h2 className="mt-4 text-lg font-semibold text-slate-900">Pagamento recusado</h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <h2 className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">Pagamento recusado</h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Seu carrinho foi preservado. Voce pode tentar novamente.
             </p>
             <button className="btn-primary mt-6 w-full" onClick={() => navigate('/cart')}>
@@ -154,16 +154,16 @@ export function PaymentPage() {
         )}
 
         {phase === 'processing' && (
-          <div className="mt-8 flex flex-col items-center gap-3 text-slate-500">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-brand-600" />
+          <div className="mt-8 flex flex-col items-center gap-3 text-slate-500 dark:text-slate-400">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 dark:border-slate-700 border-t-brand-600" />
             <span className="text-sm">Processando pagamento...</span>
           </div>
         )}
 
         {phase === 'form' && (
           <>
-            <div className="mt-6 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
-              <p className="font-medium text-slate-600">Cartoes de teste:</p>
+            <div className="mt-6 rounded-lg bg-slate-50 dark:bg-slate-900 p-3 text-xs text-slate-500 dark:text-slate-400">
+              <p className="font-medium text-slate-600 dark:text-slate-300">Cartoes de teste:</p>
               <button
                 type="button"
                 className="mt-1 block text-left text-brand-600 hover:underline"

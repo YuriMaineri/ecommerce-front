@@ -39,8 +39,8 @@ export function LoginPage() {
   return (
     <div className="mx-auto mt-10 max-w-md">
       <div className="card p-8">
-        <h1 className="mb-1 text-2xl font-bold text-slate-900">Entrar</h1>
-        <p className="mb-6 text-sm text-slate-500">Acesse sua conta para comprar e acompanhar pedidos.</p>
+        <h1 className="mb-1 text-2xl font-bold text-slate-900 dark:text-slate-100">Entrar</h1>
+        <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">Acesse sua conta para comprar e acompanhar pedidos.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {serverError && <Alert variant="error">{serverError}</Alert>}
@@ -69,7 +69,7 @@ export function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Nao tem conta?{' '}
           <Link to="/register" className="font-medium text-brand-600 hover:underline">
             Cadastre-se

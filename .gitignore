@@ -13,6 +13,9 @@ dist-verify*
 dist-ssr
 *.local
 
+# Arquivos temporarios do FUSE (montagem de pasta) - nao versionar
+.fuse_hidden*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

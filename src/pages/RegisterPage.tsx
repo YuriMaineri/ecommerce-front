@@ -40,8 +40,8 @@ export function RegisterPage() {
   return (
     <div className="mx-auto mt-10 max-w-md">
       <div className="card p-8">
-        <h1 className="mb-1 text-2xl font-bold text-slate-900">Criar conta</h1>
-        <p className="mb-6 text-sm text-slate-500">Cadastre-se para comecar a comprar.</p>
+        <h1 className="mb-1 text-2xl font-bold text-slate-900 dark:text-slate-100">Criar conta</h1>
+        <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">Cadastre-se para comecar a comprar.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {serverError && <Alert variant="error">{serverError}</Alert>}
@@ -88,7 +88,7 @@ export function RegisterPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Ja tem conta?{' '}
           <Link to="/login" className="font-medium text-brand-600 hover:underline">
             Entrar

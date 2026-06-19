@@ -171,7 +171,7 @@ export function HomePage() {
       {loading ? (
         <Spinner label="Carregando produtos..." />
       ) : products.length === 0 ? (
-        <p className="py-16 text-center text-slate-500">Nenhum produto encontrado.</p>
+        <p className="py-16 text-center text-slate-500 dark:text-slate-400">Nenhum produto encontrado.</p>
       ) : (
         <>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

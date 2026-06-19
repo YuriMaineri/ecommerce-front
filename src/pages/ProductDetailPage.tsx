@@ -96,10 +96,10 @@ export function ProductDetailPage() {
           {product.category && (
             <span className="badge mb-3 bg-brand-50 text-brand-700">{product.category.name}</span>
           )}
-          <h1 className="text-3xl font-bold text-slate-900">{product.name}</h1>
-          <p className="mt-3 text-slate-600">{product.description}</p>
-          <p className="mt-6 text-3xl font-bold text-slate-900">{formatCurrency(product.price)}</p>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">{product.name}</h1>
+          <p className="mt-3 text-slate-600 dark:text-slate-300">{product.description}</p>
+          <p className="mt-6 text-3xl font-bold text-slate-900 dark:text-slate-100">{formatCurrency(product.price)}</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {outOfStock ? 'Produto esgotado' : `${product.stock} unidades disponiveis`}
           </p>
 

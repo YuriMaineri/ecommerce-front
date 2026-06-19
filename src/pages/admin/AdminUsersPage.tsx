@@ -100,7 +100,7 @@ export function AdminUsersPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold text-slate-900">Usuarios</h1>
+      <h1 className="mb-6 text-2xl font-bold text-slate-900 dark:text-slate-100">Usuarios</h1>
 
       {error && (
         <div className="mb-4">
@@ -111,11 +111,11 @@ export function AdminUsersPage() {
       {loading ? (
         <Spinner />
       ) : users.length === 0 ? (
-        <p className="py-12 text-center text-slate-500">Nenhum usuario encontrado.</p>
+        <p className="py-12 text-center text-slate-500 dark:text-slate-400">Nenhum usuario encontrado.</p>
       ) : (
         <div className="card overflow-hidden">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3">Nome</th>
                 <th className="px-4 py-3">E-mail</th>
@@ -124,26 +124,26 @@ export function AdminUsersPage() {
                 <th className="px-4 py-3 text-right">Acoes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
               {users.map((u) => {
                 const isSelf = u.id === currentUser?.id;
                 return (
-                  <tr key={u.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-medium text-slate-800">
+                  <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/60">
+                    <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-100">
                       {u.name}
-                      {isSelf && <span className="ml-2 text-xs text-slate-400">(voce)</span>}
+                      {isSelf && <span className="ml-2 text-xs text-slate-400 dark:text-slate-500">(voce)</span>}
                     </td>
-                    <td className="px-4 py-3 text-slate-500">{u.email}</td>
+                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{u.email}</td>
                     <td className="px-4 py-3 text-center">
                       <span
                         className={`badge ${
-                          u.role === 'ADMIN' ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-600'
+                          u.role === 'ADMIN' ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         {u.role}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-500">{formatDate(u.createdAt)}</td>
+                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{formatDate(u.createdAt)}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex justify-end gap-3">
                         <button onClick={() => openEdit(u)} className="text-brand-600 hover:underline">
@@ -208,7 +208,7 @@ export function AdminUsersPage() {
               <option value="ADMIN">ADMIN</option>
             </select>
             {editing?.id === currentUser?.id && (
-              <p className="mt-1 text-xs text-slate-400">Voce nao pode alterar o proprio papel.</p>
+              <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Voce nao pode alterar o proprio papel.</p>
             )}
           </div>
           <div className="flex justify-end gap-2">
@@ -223,7 +223,7 @@ export function AdminUsersPage() {
       </Modal>
 
       <Modal open={Boolean(toDelete)} title="Excluir usuario" onClose={() => setToDelete(null)}>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-600 dark:text-slate-300">
           Excluir <strong>{toDelete?.name}</strong> ({toDelete?.email})?
         </p>
         <div className="mt-6 flex justify-end gap-2">

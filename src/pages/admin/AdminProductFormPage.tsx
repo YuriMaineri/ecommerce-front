@@ -119,7 +119,7 @@ export function AdminProductFormPage() {
       <Link to="/admin/products" className="mb-4 inline-block text-sm text-brand-600 hover:underline">
         &larr; Voltar
       </Link>
-      <h1 className="mb-6 text-2xl font-bold text-slate-900">{isEdit ? 'Editar produto' : 'Novo produto'}</h1>
+      <h1 className="mb-6 text-2xl font-bold text-slate-900 dark:text-slate-100">{isEdit ? 'Editar produto' : 'Novo produto'}</h1>
 
       {serverError && (
         <div className="mb-4">
@@ -186,17 +186,17 @@ export function AdminProductFormPage() {
           {errors.categoryId && <p className="mt-1 text-xs text-red-600">{errors.categoryId}</p>}
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
           <input
             type="checkbox"
             checked={form.active ?? true}
             onChange={(e) => update('active', e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300"
+            className="h-4 w-4 rounded border-slate-300 dark:border-slate-600"
           />
           Produto ativo (visivel no catalogo)
         </label>
 
-        <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <div className="flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700 pt-4">
           <Link to="/admin/products" className="btn-secondary">
             Cancelar
           </Link>
@@ -208,8 +208,8 @@ export function AdminProductFormPage() {
 
       {/* Upload de imagem: disponivel apos o produto existir. */}
       <div className="card mt-6 p-6">
-        <h2 className="mb-1 text-lg font-semibold text-slate-900">Imagem do produto</h2>
-        <p className="mb-4 text-sm text-slate-500">
+        <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-slate-100">Imagem do produto</h2>
+        <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
           {isEdit ? 'Envie uma imagem (max. 5MB).' : 'Selecione uma imagem; ela sera enviada apos criar o produto.'}
         </p>
 
@@ -227,7 +227,7 @@ export function AdminProductFormPage() {
           type="file"
           accept="image/*"
           onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
-          className="block text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100"
+          className="block text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100"
         />
 
         {isEdit && (

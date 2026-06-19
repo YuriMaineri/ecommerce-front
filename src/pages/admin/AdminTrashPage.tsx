@@ -66,8 +66,8 @@ export function AdminTrashPage() {
 
   return (
     <div>
-      <h1 className="mb-1 text-2xl font-bold text-slate-900">Lixeira</h1>
-      <p className="mb-6 text-sm text-slate-500">Registros excluidos logicamente. Restaure o que precisar.</p>
+      <h1 className="mb-1 text-2xl font-bold text-slate-900 dark:text-slate-100">Lixeira</h1>
+      <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">Registros excluidos logicamente. Restaure o que precisar.</p>
 
       {message && (
         <div className="mb-4">
@@ -80,7 +80,7 @@ export function AdminTrashPage() {
         </div>
       )}
 
-      <div className="mb-6 flex gap-2 border-b border-slate-200">
+      <div className="mb-6 flex gap-2 border-b border-slate-200 dark:border-slate-700">
         <TabButton active={tab === 'products'} onClick={() => setTab('products')}>
           Produtos ({counts.products})
         </TabButton>
@@ -139,7 +139,7 @@ function TabButton({
     <button
       onClick={onClick}
       className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
-        active ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800'
+        active ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800'
       }`}
     >
       {children}
@@ -157,17 +157,17 @@ interface TrashListProps<T extends { id: string }> {
 
 function TrashList<T extends { id: string }>({ items, empty, render, busyId, onRestore }: TrashListProps<T>) {
   if (items.length === 0) {
-    return <p className="py-12 text-center text-slate-500">{empty}</p>;
+    return <p className="py-12 text-center text-slate-500 dark:text-slate-400">{empty}</p>;
   }
   return (
-    <div className="card divide-y divide-slate-100">
+    <div className="card divide-y divide-slate-100 dark:divide-slate-700">
       {items.map((item) => {
         const { title, subtitle } = render(item);
         return (
           <div key={item.id} className="flex items-center justify-between p-4">
             <div>
-              <p className="font-medium text-slate-800">{title}</p>
-              <p className="text-sm text-slate-500">{subtitle}</p>
+              <p className="font-medium text-slate-800 dark:text-slate-100">{title}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
             </div>
             <button
               className="btn-secondary py-1.5"

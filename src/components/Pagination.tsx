@@ -9,7 +9,7 @@ export function Pagination({ page, totalPages, total, onChange }: PaginationProp
   if (total === 0) return null;
   return (
     <div className="mt-6 flex items-center justify-between gap-4">
-      <span className="text-sm text-slate-500">
+      <span className="text-sm text-slate-500 dark:text-slate-400">
         Pagina {page} de {totalPages} &middot; {total} {total === 1 ? 'item' : 'itens'}
       </span>
       <div className="flex gap-2">
