@@ -9,8 +9,23 @@ import type {
 
 export const productsService = {
   async list(params: ProductListParams = {}): Promise<Paginated<Product>> {
-    const { data } = await api.get<Paginated<Product>>('/products', { params });
-    return data;
+    const { data } = await api.get<Paginated<Product> | Product[]>('/products', { params });
+    if (Array.isArray(data)) {
+      return {
+        items: data,
+        total: data.length,
+        page: 1,
+        pageSize: data.length || 1,
+        totalPages: 1,
+      };
+    }
+    return {
+      items: data?.items ?? [],
+      total: data?.total ?? 0,
+      page: data?.page ?? params.page ?? 1,
+      pageSize: data?.pageSize ?? params.pageSize ?? 12,
+      totalPages: data?.totalPages ?? 1,
+    };
   },
 
   async getById(id: string): Promise<Product> {

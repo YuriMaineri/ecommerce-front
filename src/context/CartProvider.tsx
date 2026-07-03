@@ -11,7 +11,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const isCustomer = user?.role === 'CUSTOMER';
 
-  /** Busca o pedido em aberto (CREATED) do usuario, se houver. */
   const refresh = useCallback(async () => {
     if (!isAuthenticated || !isCustomer) {
       setCart(null);
@@ -31,7 +30,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     void refresh();
   }, [refresh]);
 
-  /** Garante que existe um pedido em aberto e retorna seu id. */
   const ensureCart = useCallback(async (): Promise<Order> => {
     if (cart) return cart;
     const created = await ordersService.create();
@@ -69,7 +67,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const beginCheckout = useCallback(async () => {
     if (!cart) throw new Error('Carrinho vazio.');
     const result = await ordersService.checkout(cart.id);
-    // O pedido saiu de CREATED (foi para AWAITING_PAYMENT); limpa o carrinho ativo.
+
     setCart(null);
     return result;
   }, [cart]);

@@ -16,7 +16,6 @@ export function CartPage() {
   const [busyItem, setBusyItem] = useState<string | null>(null);
   const [checkingOut, setCheckingOut] = useState(false);
 
-  // Carrega os nomes dos produtos presentes no carrinho (o pedido so traz productId).
   useEffect(() => {
     if (!cart) return;
     const missing = cart.items.map((i) => i.productId).filter((pid) => !names[pid]);
@@ -62,7 +61,7 @@ export function CartPage() {
     setError('');
     try {
       const { orderId, reference, amount } = await beginCheckout();
-      // Segue para a tela de pagamento (gateway simulado).
+
       navigate(`/payment/${orderId}`, { state: { reference, amount } });
     } catch (err) {
       setError(getApiErrorMessage(err, 'Nao foi possivel iniciar o pagamento.'));

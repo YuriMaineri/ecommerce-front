@@ -5,7 +5,7 @@ import { Spinner } from './Spinner';
 
 interface ProtectedRouteProps {
   children: ReactNode;
-  /** Se definido, exige que o usuario tenha este papel. */
+
   requireRole?: 'ADMIN' | 'CUSTOMER';
 }
 

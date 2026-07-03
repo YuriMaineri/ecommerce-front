@@ -30,7 +30,6 @@ export function HomePage() {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
 
-  // Filtros
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -44,7 +43,6 @@ export function HomePage() {
 
   const canBuy = isAuthenticated && !isAdmin;
 
-  // Carrega categorias uma vez.
   useEffect(() => {
     categoriesService
       .list()
@@ -52,7 +50,6 @@ export function HomePage() {
       .catch((err) => setError(getApiErrorMessage(err)));
   }, []);
 
-  // Debounce da busca: espera o usuario parar de digitar.
   useEffect(() => {
     const t = setTimeout(() => {
       setSearch(searchInput);
@@ -61,7 +58,6 @@ export function HomePage() {
     return () => clearTimeout(t);
   }, [searchInput]);
 
-  // Busca produtos sempre que filtros/pagina mudam.
   useEffect(() => {
     let active = true;
     setLoading(true);

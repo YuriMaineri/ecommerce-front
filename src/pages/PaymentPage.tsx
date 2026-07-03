@@ -39,7 +39,6 @@ export function PaymentPage() {
     };
   }, []);
 
-  // Sessao de pagamento sem referencia (ex.: refresh da pagina): nao da pra cobrar.
   if (!reference || !orderId) {
     return (
       <div className="mx-auto max-w-md py-12 text-center">
@@ -54,7 +53,7 @@ export function PaymentPage() {
 
   function startPolling() {
     let attempts = 0;
-    const maxAttempts = 15; // ~15s
+    const maxAttempts = 15;
     pollRef.current = window.setInterval(async () => {
       attempts += 1;
       try {
@@ -65,13 +64,13 @@ export function PaymentPage() {
           setPhase('approved');
           void refreshCart();
         } else if (status === 'CREATED' || status === 'CANCELLED') {
-          // Recusado: o backend devolve o pedido para CREATED.
+
           stopPolling();
           setPhase('declined');
           void refreshCart();
         }
       } catch {
-        // ignora erros transitorios de polling
+
       }
       if (attempts >= maxAttempts && pollRef.current) {
         stopPolling();

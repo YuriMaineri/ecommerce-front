@@ -1,6 +1,5 @@
 import type { OrderStatus } from '../types';
 
-/** Formata um valor numerico como moeda brasileira (R$). */
 export function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
@@ -8,7 +7,6 @@ export function formatCurrency(value: number): string {
   }).format(Number.isFinite(value) ? value : 0);
 }
 
-/** Formata uma data ISO para o padrao dd/mm/aaaa. */
 export function formatDate(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '-';

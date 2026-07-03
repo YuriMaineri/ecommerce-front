@@ -6,7 +6,6 @@ export const TOKEN_STORAGE_KEY = 'ecommerce.token';
 
 export const api = axios.create({ baseURL });
 
-// Injeta o Bearer token em toda requisicao quando autenticado.
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_STORAGE_KEY);
   if (token) {
@@ -15,7 +14,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-/** Extrai uma mensagem legivel de um erro do Axios/backend. */
 export function getApiErrorMessage(error: unknown, fallback = 'Ocorreu um erro inesperado.'): string {
   if (error instanceof AxiosError) {
     const data = error.response?.data as { message?: string | string[] } | undefined;

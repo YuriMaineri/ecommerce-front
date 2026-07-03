@@ -26,7 +26,7 @@ export function AdminProductsPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      // Admin ve todos (ativos e inativos); sem filtro de "active".
+
       const res = await productsService.list({
         page,
         pageSize: PAGE_SIZE,
@@ -46,7 +46,6 @@ export function AdminProductsPage() {
     void load();
   }, [load]);
 
-  // Debounce da busca.
   useEffect(() => {
     const t = setTimeout(() => {
       setSearch(searchInput);

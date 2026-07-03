@@ -20,13 +20,13 @@ function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        {/* Publicas */}
+        {}
         <Route index element={<HomePage />} />
         <Route path="products/:id" element={<ProductDetailPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
 
-        {/* Cliente autenticado */}
+        {}
         <Route
           path="cart"
           element={
@@ -52,7 +52,7 @@ function App() {
           }
         />
 
-        {/* Admin */}
+        {}
         <Route
           path="admin"
           element={

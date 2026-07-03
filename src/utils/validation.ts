@@ -1,4 +1,4 @@
-// Validacoes simples alinhadas com as regras do backend (class-validator).
+
 
 export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());

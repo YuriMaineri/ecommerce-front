@@ -11,7 +11,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Restaura sessao do localStorage no carregamento e valida o token.
   useEffect(() => {
     const storedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
     const storedUser = localStorage.getItem(USER_STORAGE_KEY);
@@ -24,10 +23,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         setUser(JSON.parse(storedUser) as AuthUser);
       } catch {
-        // ignora json corrompido
+
       }
     }
-    // Revalida contra a API; se o token expirou, limpa a sessao.
+
     authService
       .me()
       .then((fresh) => {
@@ -61,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = useCallback(
     async (payload: RegisterPayload) => {
       await authService.register(payload);
-      // Apos registrar, autentica automaticamente.
+
       const result = await authService.login({ email: payload.email, password: payload.password });
       persistSession(result.accessToken, result.user);
     },

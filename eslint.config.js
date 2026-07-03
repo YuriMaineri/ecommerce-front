@@ -19,8 +19,8 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
-      // Buscamos dados no useEffect (fetch-on-mount), padrao aceito para este projeto.
       'react-hooks/set-state-in-effect': 'off',
+      'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
 ])

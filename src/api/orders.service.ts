@@ -12,7 +12,6 @@ export const ordersService = {
     return data;
   },
 
-  /** Cria um pedido vazio (carrinho). CUSTOMER. */
   async create(): Promise<Order> {
     const { data } = await api.post<Order>('/orders');
     return data;
@@ -38,7 +37,6 @@ export const ordersService = {
     return data;
   },
 
-  /** Envia o pedido para pagamento: CREATED -> AWAITING_PAYMENT. Retorna a referencia do pagamento. */
   async checkout(orderId: string): Promise<CheckoutResponse> {
     const { data } = await api.post<CheckoutResponse>(`/orders/${orderId}/checkout`);
     return data;

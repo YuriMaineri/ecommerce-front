@@ -30,7 +30,6 @@ export function AdminProductFormPage() {
   const [loading, setLoading] = useState(isEdit);
   const [submitting, setSubmitting] = useState(false);
 
-  // Upload de imagem
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [uploadMsg, setUploadMsg] = useState('');
   const [uploading, setUploading] = useState(false);
@@ -206,7 +205,7 @@ export function AdminProductFormPage() {
         </div>
       </form>
 
-      {/* Upload de imagem: disponivel apos o produto existir. */}
+      {}
       <div className="card mt-6 p-6">
         <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-slate-100">Imagem do produto</h2>
         <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">

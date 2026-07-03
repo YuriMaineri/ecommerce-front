@@ -1,4 +1,4 @@
-// Tipos espelhando os contratos (DTOs) do backend NestJS.
+
 
 export type UserRole = 'ADMIN' | 'CUSTOMER';
 
@@ -12,7 +12,6 @@ export interface User {
   createdAt: string;
 }
 
-/** Usuario resumido retornado no login. */
 export interface AuthUser {
   id: string;
   name: string;
@@ -62,8 +61,6 @@ export interface Order {
   createdAt: string;
   items: OrderItem[];
 }
-
-// ---- Payloads de entrada ----
 
 export interface RegisterPayload {
   name: string;
